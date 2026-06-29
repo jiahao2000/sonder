@@ -36,6 +36,9 @@ func from_dict(d: Dictionary) -> void:
 
 func save(path: String = "user://sonder_save.json") -> void:
     var f := FileAccess.open(path, FileAccess.WRITE)
+    if f == null:
+        push_warning("GameState.save: could not open %s" % path)
+        return
     f.store_string(JSON.stringify(to_dict()))
     f.close()
 

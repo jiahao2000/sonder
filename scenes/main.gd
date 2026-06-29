@@ -50,25 +50,25 @@ func _ready() -> void:
     add_child(ui_layer)
     field = preload("res://systems/fragment_field.gd").new()
     field.name = "FragmentField"
-    field.set_anchors_preset(Control.PRESET_FULL_RECT)
+    field.size = Vector2(1152, 648)
     field.visible = false
     ui_layer.add_child(field)
 
     board = preload("res://systems/arrangement_board.gd").new()
     board.name = "ArrangementBoard"
-    board.set_anchors_preset(Control.PRESET_FULL_RECT)
+    board.size = Vector2(1152, 648)
     board.visible = false
     ui_layer.add_child(board)
 
     narrator = preload("res://systems/narrator.gd").new()
     narrator.name = "Narrator"
-    narrator.set_anchors_preset(Control.PRESET_FULL_RECT)
+    narrator.size = Vector2(1152, 648)
     narrator.visible = false
     ui_layer.add_child(narrator)
 
     star_map = preload("res://systems/star_map.gd").new()
     star_map.name = "StarMap"
-    star_map.set_anchors_preset(Control.PRESET_FULL_RECT)
+    star_map.size = Vector2(1152, 648)
     star_map.visible = false
     star_map.narrator = narrator
     ui_layer.add_child(star_map)
@@ -76,7 +76,16 @@ func _ready() -> void:
     field.capture_complete.connect(func(s: StrangerData) -> void: board.open(s))
     board.solved.connect(_on_stranger_solved)
 
+    # Freeze player movement whenever any modal is open, so the player can't
+    # wander into a scene exit mid-narration or click through to the world.
+    for modal in [field, board, narrator, star_map]:
+        modal.visibility_changed.connect(_refresh_input_block)
+
     goto_scene("subway_car")
+
+func _refresh_input_block() -> void:
+    var blocked: bool = field.visible or board.visible or narrator.visible or star_map.visible
+    player.set_movement_enabled(not blocked)
 
 func _unhandled_input(event: InputEvent) -> void:
     if event.is_action_pressed("interact"):
@@ -140,7 +149,7 @@ func _ensure_input() -> void:
     _add_action("move_down", [KEY_S, KEY_DOWN])
     _add_action("move_left", [KEY_A, KEY_LEFT])
     _add_action("move_right", [KEY_D, KEY_RIGHT])
-    _add_action("interact", [KEY_ENTER, KEY_SPACE])
+    _add_action("interact", [KEY_ENTER])
 
 func _add_action(action: String, keys: Array) -> void:
     if InputMap.has_action(action):

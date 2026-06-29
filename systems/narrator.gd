@@ -20,12 +20,14 @@ func _ready() -> void:
     _label.position = Vector2(170, 210)
     _label.size = Vector2(812, 320)
     _label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    _label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(_label)
 
     var hint := Label.new()
     hint.text = "（点击继续）"
     hint.position = Vector2(170, 560)
     hint.modulate = Color(1, 1, 1, 0.5)
+    hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(hint)
 
     set_process(false)

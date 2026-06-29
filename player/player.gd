@@ -1,10 +1,10 @@
 extends CharacterBody2D
 
 signal near_stranger(stranger_id: String)
-signal left_stranger()
 
 @export var speed: float = 180.0
 var _nearby_stranger: String = ""
+var _movement_enabled: bool = true
 
 func _ready() -> void:
     # Visual body (placeholder).
@@ -31,13 +31,17 @@ func _ready() -> void:
     sense.area_entered.connect(_on_sense_area_entered)
     sense.area_exited.connect(_on_sense_area_exited)
 
+func set_movement_enabled(enabled: bool) -> void:
+    _movement_enabled = enabled
+    if not enabled:
+        velocity = Vector2.ZERO
+
 func _physics_process(_delta: float) -> void:
+    if not _movement_enabled:
+        return
     var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
     velocity = dir * speed
     move_and_slide()
-
-func current_stranger() -> String:
-    return _nearby_stranger
 
 func _on_sense_area_entered(area: Area2D) -> void:
     if area.is_in_group("stranger"):
@@ -47,4 +51,3 @@ func _on_sense_area_entered(area: Area2D) -> void:
 func _on_sense_area_exited(area: Area2D) -> void:
     if area.is_in_group("stranger"):
         _nearby_stranger = ""
-        left_stranger.emit()
