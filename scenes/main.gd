@@ -26,6 +26,7 @@ var ui_layer: CanvasLayer
 var field: Control
 var board: Control
 var narrator: Control
+var star_map: Control
 var lib: ContentLibrary
 var _current: Node2D = null
 var _current_id: String = ""
@@ -65,10 +66,24 @@ func _ready() -> void:
     narrator.visible = false
     ui_layer.add_child(narrator)
 
+    star_map = preload("res://systems/star_map.gd").new()
+    star_map.name = "StarMap"
+    star_map.set_anchors_preset(Control.PRESET_FULL_RECT)
+    star_map.visible = false
+    star_map.narrator = narrator
+    ui_layer.add_child(star_map)
+
     field.capture_complete.connect(func(s: StrangerData) -> void: board.open(s))
     board.solved.connect(_on_stranger_solved)
 
     goto_scene("subway_car")
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event.is_action_pressed("interact"):
+        if field.visible or board.visible or narrator.visible or star_map.visible:
+            return
+        if GameState.read_count() > 0:
+            star_map.open(lib)
 
 func _on_near_stranger(stranger_id: String) -> void:
     if GameState.is_read(stranger_id):
