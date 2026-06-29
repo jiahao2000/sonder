@@ -22,18 +22,43 @@ const SCENE_DEFS := {
 
 var world: Node2D
 var player: CharacterBody2D
+var ui_layer: CanvasLayer
+var field: Control
+var lib: ContentLibrary
 var _current: Node2D = null
 var _current_id: String = ""
 
 func _ready() -> void:
     _ensure_input()
+    lib = ContentLibrary.new()
+    lib.load_files("res://data/content/strangers.json", "res://data/content/connections.json")
+    GameState.load_game()
+
     world = Node2D.new()
     world.name = "World"
     add_child(world)
     player = preload("res://player/player.gd").new()
     player.name = "Player"
+    player.near_stranger.connect(_on_near_stranger)
     world.add_child(player)
+
+    ui_layer = CanvasLayer.new()
+    ui_layer.name = "UILayer"
+    add_child(ui_layer)
+    field = preload("res://systems/fragment_field.gd").new()
+    field.name = "FragmentField"
+    field.set_anchors_preset(Control.PRESET_FULL_RECT)
+    field.visible = false
+    ui_layer.add_child(field)
+
     goto_scene("subway_car")
+
+func _on_near_stranger(stranger_id: String) -> void:
+    if GameState.is_read(stranger_id):
+        return
+    if field.visible:
+        return
+    field.show_for(lib.strangers[stranger_id])
 
 func goto_scene(scene_id: String) -> void:
     if _current:
@@ -44,6 +69,7 @@ func goto_scene(scene_id: String) -> void:
     world.add_child(_current)
     world.move_child(_current, 0)   # render behind the player
     player.global_position = def["entry"]
+    SceneController.spawn_for_scene(_current, scene_id, lib, def["spawns"])
 
 func _build_scene(scene_id: String, def: Dictionary) -> Node2D:
     var root := Node2D.new()
