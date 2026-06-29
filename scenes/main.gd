@@ -24,6 +24,8 @@ var world: Node2D
 var player: CharacterBody2D
 var ui_layer: CanvasLayer
 var field: Control
+var board: Control
+var narrator: Control
 var lib: ContentLibrary
 var _current: Node2D = null
 var _current_id: String = ""
@@ -51,14 +53,34 @@ func _ready() -> void:
     field.visible = false
     ui_layer.add_child(field)
 
+    board = preload("res://systems/arrangement_board.gd").new()
+    board.name = "ArrangementBoard"
+    board.set_anchors_preset(Control.PRESET_FULL_RECT)
+    board.visible = false
+    ui_layer.add_child(board)
+
+    narrator = preload("res://systems/narrator.gd").new()
+    narrator.name = "Narrator"
+    narrator.set_anchors_preset(Control.PRESET_FULL_RECT)
+    narrator.visible = false
+    ui_layer.add_child(narrator)
+
+    field.capture_complete.connect(func(s: StrangerData) -> void: board.open(s))
+    board.solved.connect(_on_stranger_solved)
+
     goto_scene("subway_car")
 
 func _on_near_stranger(stranger_id: String) -> void:
     if GameState.is_read(stranger_id):
         return
-    if field.visible:
+    if field.visible or board.visible or narrator.visible:
         return
     field.show_for(lib.strangers[stranger_id])
+
+func _on_stranger_solved(s: StrangerData) -> void:
+    GameState.mark_read(s.id)
+    GameState.save()
+    narrator.reveal(s.insight_text)
 
 func goto_scene(scene_id: String) -> void:
     if _current:
