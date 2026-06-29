@@ -20,19 +20,34 @@ func show_for(stranger: StrangerData) -> void:
 
     var title := Label.new()
     title.text = "靠近了 %s …… 点亮飘散的记忆碎片" % stranger.display_name
-    title.position = Vector2(120, 56)
+    title.position = Vector2(120, 48)
     add_child(title)
+
+    var legend := Label.new()
+    legend.text = "碎片类型：[蓝] 画面   [紫] 心声   [橙] 物件"
+    legend.position = Vector2(120, 84)
+    legend.modulate = Color(1, 1, 1, 0.6)
+    legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    add_child(legend)
 
     var i := 0
     for f in stranger.fragments:
         var b := Button.new()
         b.text = "✦"
         b.tooltip_text = f.text
-        b.size = Vector2(60, 60)
-        b.position = Vector2(160 + (i % 3) * 300, 150 + (i / 3) * 170)
+        b.size = Vector2(72, 72)
+        b.position = Vector2(160 + (i % 3) * 300, 160 + (i / 3) * 170)
+        b.add_theme_color_override("font_color", _type_color(f.type))
         b.pressed.connect(_on_fragment_pressed.bind(f, b))
         add_child(b)
         i += 1
+
+func _type_color(t: String) -> Color:
+    match t:
+        "image": return Color(0.55, 0.72, 1.0)
+        "voice": return Color(0.80, 0.62, 1.0)
+        "object": return Color(1.0, 0.82, 0.5)
+        _: return Color(0.85, 0.85, 0.95)
 
 func _on_fragment_pressed(f: FragmentData, btn: Button) -> void:
     if _captured.has(f.id):

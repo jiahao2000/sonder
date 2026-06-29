@@ -5,14 +5,18 @@ extends Node
 # the single exit (where it leads + where it sits), and stranger spawn points.
 const SCENE_DEFS := {
     "subway_car": {
+        "name": "末班地铁车厢",
         "bg": Color(0.16, 0.14, 0.12),
+        "floor": Color(0.20, 0.18, 0.15),
         "entry": Vector2(240, 360),
         "exit_to": "convenience_store",
         "exit_pos": Vector2(1060, 360),
         "spawns": {"old_man": Vector2(520, 300), "art_student": Vector2(820, 410)},
     },
     "convenience_store": {
+        "name": "地铁口 · 24h 便利店",
         "bg": Color(0.18, 0.20, 0.23),
+        "floor": Color(0.23, 0.25, 0.28),
         "entry": Vector2(920, 360),
         "exit_to": "subway_car",
         "exit_pos": Vector2(110, 360),
@@ -125,6 +129,26 @@ func _build_scene(scene_id: String, def: Dictionary) -> Node2D:
     bg.color = def["bg"]
     bg.z_index = -10
     root.add_child(bg)
+
+    var floor_band := ColorRect.new()
+    floor_band.size = Vector2(1152, 200)
+    floor_band.position = Vector2(0, 448)
+    floor_band.color = def["floor"]
+    floor_band.z_index = -9
+    root.add_child(floor_band)
+
+    var scene_title := Label.new()
+    scene_title.text = def["name"]
+    scene_title.position = Vector2(40, 32)
+    scene_title.modulate = Color(1, 1, 1, 0.7)
+    root.add_child(scene_title)
+
+    var hint := Label.new()
+    hint.text = "WASD / 方向键移动 · 走近发光的人阅读 · Enter 打开星图"
+    hint.position = Vector2(40, 64)
+    hint.modulate = Color(1, 1, 1, 0.4)
+    root.add_child(hint)
+
     var exit := Area2D.new()
     exit.position = def["exit_pos"]
     exit.set_meta("target_scene", def["exit_to"])
