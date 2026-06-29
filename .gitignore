@@ -1,1 +1,5 @@
+# Brainstorming visual-companion temp files
 .superpowers/
+
+# Godot import cache / editor state
+.godot/
