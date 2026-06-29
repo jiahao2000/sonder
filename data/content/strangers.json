@@ -1,0 +1,57 @@
+[
+  {
+    "id": "old_man",
+    "display_name": "提橘子的老先生",
+    "scene_id": "subway_car",
+    "insight_text": "女儿很多年前就走了。他还是每周三买一袋橘子，坐这趟末班车，去那个早已没人的旧地址。橘子，是他和她之间唯一没断的习惯。",
+    "fragments": [
+      {"id": "childhand", "type": "image", "text": "一只小孩的手，伸向橘子"},
+      {"id": "drawing", "type": "object", "text": "一张褪色的儿童画，画着橘子树"},
+      {"id": "hospital", "type": "image", "text": "医院走廊尽头的一扇门"},
+      {"id": "voice", "type": "voice", "text": "“她总说，剥橘子是爸爸的事。”"},
+      {"id": "phone", "type": "object", "text": "一部老人机，停在一条没听完的语音"},
+      {"id": "oranges", "type": "image", "text": "此刻，他正拎着那袋橘子，走过末班车厢"}
+    ],
+    "correct_edges": [
+      ["childhand", "drawing"],
+      ["drawing", "voice"],
+      ["voice", "hospital"],
+      ["hospital", "phone"],
+      ["phone", "oranges"]
+    ]
+  },
+  {
+    "id": "art_student",
+    "display_name": "抱画板的美院女生",
+    "scene_id": "subway_car",
+    "insight_text": "她靠画陌生人对抗孤独，却从不敢真的认识谁。她画下了那个老人，却永远不会知道他的故事——而你知道。",
+    "fragments": [
+      {"id": "sketch", "type": "object", "text": "速写本，最新一页是一个提橘子的老人"},
+      {"id": "lonely", "type": "voice", "text": "“画下他们，好像我就不那么孤独了。”"},
+      {"id": "poster", "type": "image", "text": "明天要交的毕业展海报，还空着"},
+      {"id": "invite", "type": "object", "text": "一张皱掉的、没投出去的展览邀请函"}
+    ],
+    "correct_edges": [
+      ["lonely", "sketch"],
+      ["lonely", "poster"],
+      ["poster", "invite"]
+    ]
+  },
+  {
+    "id": "clerk",
+    "display_name": "便利店夜班店员",
+    "scene_id": "convenience_store",
+    "insight_text": "他卖橘子给老人，又捡到了女生掉的速写，把它钉在身后。三个素不相识的人，被一袋橘子和一张画悄悄连在一起，而他们谁都不知道。",
+    "fragments": [
+      {"id": "pinned", "type": "object", "text": "收银台后钉着一张捡到的速写（画着橘子老人）"},
+      {"id": "back", "type": "image", "text": "老先生每周三来买同一袋橘子的背影"},
+      {"id": "remember", "type": "voice", "text": "“好像只有这些熟面孔，记得我还在。”"},
+      {"id": "book", "type": "object", "text": "一本翻烂的考研书"}
+    ],
+    "correct_edges": [
+      ["back", "pinned"],
+      ["pinned", "remember"],
+      ["remember", "book"]
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "oranges",
+    "intersection_text": "同一个夜晚，同一袋橘子：一个人提着它走向无人的旧屋，一个女孩把他画进本子，一个店员把那张画钉在墙上。三条素不相识的人生，因为他而短暂地交叠，他却浑然不知——而看见这一切的，只有你。",
+    "correct_edges": [
+      ["old_man:oranges", "art_student:sketch"],
+      ["art_student:sketch", "clerk:pinned"]
+    ]
+  }
+]
