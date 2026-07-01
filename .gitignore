@@ -6,3 +6,9 @@
 
 # Godot import cache / editor state
 .godot/
+
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
