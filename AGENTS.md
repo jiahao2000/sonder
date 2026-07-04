@@ -8,12 +8,12 @@ Godot 4.7 GDScript 2D narrative puzzle game (vertical slice). GL Compatibility r
 
 - **M1 vertical slice is functionally complete and playable end-to-end**: two scenes, three strangers, fragment capture, constellation solving, star-map cross-scene connection, and save/load all work. The slice is in polish/maintenance, not mid-build.
 - **No git tags set**: the plan called for `m1-logic-green` and `m1-complete`, but neither exists — do not expect them.
-- **3D C# migration is underway (Tasks 1–3 done, Task 4 next)**: the migration plan lives at `docs/superpowers/plans/2026-06-30-sonder-3d-csharp-migration.md`. Environment is already upgraded (Godot 4.7 .NET/mono + .NET SDK installed). The `codex/3d-csharp-migration` worktree has `Sonder.csproj` + `Sonder.slnx` and, under `src/Sonder/Core/`, C# ports of `GraphMatch` + `GameProgress` with 5 passing xUnit tests in `test/csharp/Sonder.Tests/`. `scenes3d/` and the rest of `src/` (content, third-person, interaction, world, UI) are still empty.
+- **3D C# migration is underway (Tasks 1–4 done, Task 5 next)**: the migration plan lives at `docs/superpowers/plans/2026-06-30-sonder-3d-csharp-migration.md`. Environment is already upgraded (Godot 4.7 .NET/mono + .NET SDK installed). The `codex/3d-csharp-migration` worktree has `Sonder.csproj` + `Sonder.slnx`, C# ports under `src/Sonder/Core/` (`GraphMatch`, `GameProgress`) and `src/Sonder/Content/` (`FragmentData`/`StrangerData`/`ConnectionData`/`ContentLibrary`) with 7 passing xUnit tests in `test/csharp/Sonder.Tests/`. `scenes3d/` and the rest of `src/` (third-person, interaction, world, UI) are still empty.
 - Authoritative scope docs live under `docs/superpowers/plans/` and `docs/superpowers/specs/` — read these before changing scope.
 
 ## Active branch
 
-`feat/m1-vertical-slice` — the 2D slice lives here. The 3D migration happens in a parallel worktree at `.worktrees/3d-csharp-migration/` (branch `codex/3d-csharp-migration`), which holds the C# project scaffold and core-logic port (`Sonder.csproj` + `Sonder.slnx`, `src/Sonder/Core/`); do 3D/C# work there.
+`feat/m1-vertical-slice` — the 2D slice lives here. The 3D migration happens in a parallel worktree at `.worktrees/3d-csharp-migration/` (branch `codex/3d-csharp-migration`), which holds the C# project scaffold and the core + content ports (`Sonder.csproj` + `Sonder.slnx`, `src/Sonder/Core/`, `src/Sonder/Content/`); do 3D/C# work there.
 
 ## Entrypoint & architecture
 
