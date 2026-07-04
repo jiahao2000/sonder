@@ -17,4 +17,15 @@
   <ItemGroup>
     <ProjectReference Include="../../../Sonder.csproj" />
   </ItemGroup>
+  <!--
+    Copy the shared story JSON into the test output dir so ContentLibraryTests
+    can load it via the relative path "data/content/*.json" (dotnet test runs
+    with cwd = the test bin output directory).
+  -->
+  <ItemGroup>
+    <Content Include="../../../data/content/*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>data/content/%(Filename)%(Extension)</Link>
+    </Content>
+  </ItemGroup>
 </Project>
