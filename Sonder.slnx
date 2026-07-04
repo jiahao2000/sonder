@@ -1,3 +1,7 @@
 <Solution>
+  <Folder Name="/test/" />
+  <Folder Name="/test/csharp/">
+    <Project Path="test/csharp/Sonder.Tests/Sonder.Tests.csproj" />
+  </Folder>
   <Project Path="Sonder.csproj" />
 </Solution>
