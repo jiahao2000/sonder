@@ -67,6 +67,7 @@ Full plan: `docs/superpowers/plans/2026-06-30-sonder-3d-csharp-migration.md`. Th
 **Environment (already upgraded — Task 1 complete):**
 - Engine is Godot 4.7 **.NET (mono)**: `godot --version` prints `4.7.stable.mono.official...`.
 - .NET SDK installed: `dotnet --version` prints `10.0.301`; the .NET 10 runtime is the only one present locally, so C# projects target `net10.0`.
+- The editor app bundle is `/Applications/Godot_mono.app` (the plan's Task 1 assumes `Godot.app`, but the mono build installs as `Godot_mono.app`); `/opt/homebrew/bin/godot` symlinks to its binary. Launch the editor with `open /Applications/Godot_mono.app --args -e --path <project-dir>` — `open -a Godot` fails because the app isn't registered by that name.
 - If either is missing on a fresh machine, see plan Task 1 for install steps.
 
 **Planned structure & conventions (C# differs from GDScript):**
