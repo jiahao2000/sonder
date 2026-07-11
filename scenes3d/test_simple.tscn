@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://simple3d"]
+
+[ext_resource type="Script" path="res://src/Sonder/Main3DSimple.cs" id="1_simple"]
+
+[node name="Main3DSimple" type="Node3D"]
+script = ExtResource("1_simple")
