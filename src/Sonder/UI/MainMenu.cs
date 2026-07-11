@@ -35,7 +35,9 @@ public partial class MainMenu : Control
             OffsetLeft = -150,
             OffsetTop = -250,
             OffsetRight = 150,
-            OffsetBottom = 250
+            OffsetBottom = 250,
+            GrowHorizontal = Control.GrowDirection.Both,
+            GrowVertical = Control.GrowDirection.Both
         };
         mainContainer.AddThemeConstantOverride("separation", 20);
         AddChild(mainContainer);
