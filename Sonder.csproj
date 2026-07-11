@@ -1,17 +1,11 @@
 <Project Sdk="Godot.NET.Sdk/4.7.0">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>Sonder</RootNamespace>
   </PropertyGroup>
-  <!--
-    The Godot SDK inherits Microsoft.NET.Sdk's default **/*.cs glob, which would
-    otherwise sweep up the C# test sources under test/. Exclude them so the test
-    project (test/csharp/Sonder.Tests) is the sole compiler of its own sources.
-  -->
   <ItemGroup>
+    <!-- Exclude test files from Godot build -->
     <Compile Remove="test/**/*.cs" />
   </ItemGroup>
 </Project>
