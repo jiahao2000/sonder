@@ -5,6 +5,8 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <SourceLinkCreate>false</SourceLinkCreate>
+    <EmbedAllSources>false</EmbedAllSources>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="src/**/*.cs" />
