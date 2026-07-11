@@ -1,0 +1,83 @@
+<style>
+html,body{margin:0;padding:0;background:#182728}
+#sonder-ui-kit{--paper:#eee5ca;--ink:#3f4743;--muted:#77786c;--sage:#8ca69b;--night:#28434a;--orange:#d78b45;--line:#a69772;font-family:"Noto Sans SC","PingFang SC",sans-serif;color:var(--ink)}
+#sonder-ui-kit .picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#sonder-ui-kit .picker button{border:1px solid var(--border);background:var(--card);color:var(--card-foreground);padding:7px 11px;border-radius:8px;cursor:pointer}
+#sonder-ui-kit .picker button[aria-pressed="true"]{background:var(--primary);color:var(--primary-foreground)}
+#sonder-ui-kit .game-screen{position:relative;width:1280px;height:720px;overflow:hidden;background:#819995;box-shadow:0 12px 36px rgba(20,35,36,.22)}
+#sonder-ui-kit .view{display:none;position:absolute;inset:0;overflow:hidden}
+#sonder-ui-kit .view.active{display:block}
+#sonder-ui-kit .world{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(25,48,51,.26),rgba(62,75,68,.05)),url('assets/subway-style-reference.png');background-size:cover;background-position:center 52%;filter:saturate(.78) brightness(.82)}
+#sonder-ui-kit .world.soft{filter:saturate(.65) brightness(.62) blur(2px);transform:scale(1.01)}
+#sonder-ui-kit .paper{position:absolute;background:rgba(238,229,202,.96);color:var(--ink);box-shadow:10px 16px 38px rgba(28,41,40,.3);border-radius:5px 20px 7px 15px}
+#sonder-ui-kit .paper:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(8deg,rgba(80,67,48,.13) 0 1px,transparent 1px 6px)}
+#sonder-ui-kit .brand{font-family:Georgia,"Noto Serif SC",serif;font-weight:400;letter-spacing:.22em}
+#sonder-ui-kit .caption{font-family:Georgia,"Noto Serif SC",serif}
+#sonder-ui-kit .key{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border:1px solid #9d9175;border-radius:7px;background:rgba(255,252,239,.56);color:#a86630}
+#sonder-ui-kit .menu-paper{left:7%;top:7%;bottom:7%;width:39%;padding:6% 4%}
+#sonder-ui-kit .menu-paper h1{margin:0;font-size:clamp(28px,4vw,60px)}
+#sonder-ui-kit .tagline{margin:8px 0 11%;color:#747568;font-family:Georgia,"Noto Serif SC",serif}
+#sonder-ui-kit .menu-list{display:grid;gap:11px;width:max-content;font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(14px,1.6vw,24px)}
+#sonder-ui-kit .menu-list span{padding:4px 0}
+#sonder-ui-kit .menu-list .selected{color:#ad6831;border-bottom:2px solid #c78347}
+#sonder-ui-kit .menu-meta{position:absolute;left:10%;bottom:6%;color:#858577;font-size:12px}
+#sonder-ui-kit .location{position:absolute;left:4%;top:6%;color:rgba(248,240,215,.84);letter-spacing:.14em}
+#sonder-ui-kit .interaction{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:11px 17px;background:rgba(239,230,203,.92);border-radius:5px 15px 5px 13px;box-shadow:0 8px 24px rgba(25,40,39,.3);font-family:Georgia,"Noto Serif SC",serif}
+#sonder-ui-kit .aura{position:absolute;left:24%;bottom:20%;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(241,176,87,.26),transparent 68%)}
+#sonder-ui-kit .fragment{position:absolute;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;text-align:center;background:rgba(239,230,202,.94);border:1px solid rgba(135,116,77,.45);box-shadow:0 0 32px rgba(232,172,89,.32);color:#5c594c;font-family:Georgia,"Noto Serif SC",serif}
+#sonder-ui-kit .fragment b{display:block;color:#a56832;font-weight:400;margin-bottom:3px}
+#sonder-ui-kit .frag1{left:49%;top:13%}.frag2{right:9%;top:39%}.frag3{left:45%;bottom:8%}
+#sonder-ui-kit .capture-info{position:absolute;left:4%;bottom:5%;color:rgba(247,238,211,.82)}
+#sonder-ui-kit .board-paper{inset:5% 8%;padding:4% 5%}
+#sonder-ui-kit .board-title{font-size:clamp(18px,2vw,30px);font-family:Georgia,"Noto Serif SC",serif}
+#sonder-ui-kit .board-hint{margin-top:7px;color:var(--muted)}
+#sonder-ui-kit .node{position:absolute;z-index:3;width:140px;height:140px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:12px;background:#ede1bb;border:1px solid #aa9872;font-family:Georgia,"Noto Serif SC",serif}
+#sonder-ui-kit .node small{display:block;color:#a96a32;margin-top:5px}.node1{left:10%;top:44%}.node2{left:43%;top:30%}.node3{right:9%;top:48%}
+#sonder-ui-kit .edge{position:absolute;z-index:2;height:3px;background:var(--orange);transform-origin:left center}.edge1{left:26%;top:57%;width:27%;transform:rotate(-21deg)}.edge2{left:57%;top:47%;width:27%;transform:rotate(25deg)}
+#sonder-ui-kit .read-action{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);padding:8px 18px;color:#a66530;border-bottom:2px solid #c48145;font-family:Georgia,"Noto Serif SC",serif}
+#sonder-ui-kit .insight-shade{position:absolute;inset:0;background:linear-gradient(rgba(26,45,47,.14),rgba(23,39,41,.55))}
+#sonder-ui-kit .insight-copy{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:58%;text-align:center;color:#f5ecd3;font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(20px,2.6vw,38px);line-height:1.8;text-shadow:0 2px 14px rgba(16,30,31,.5)}
+#sonder-ui-kit .insight-copy:before{content:"";position:absolute;left:50%;top:50%;width:380px;height:380px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(233,166,75,.2),transparent 70%);z-index:-1}
+#sonder-ui-kit .continue{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:rgba(248,239,214,.7)}
+#sonder-ui-kit .star-map{position:absolute;inset:0;background:radial-gradient(circle at 53% 44%,#49646b,#254149 62%,#1a3137)}
+#sonder-ui-kit .map-title{position:absolute;left:4%;top:6%;color:#f0e7cd;font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(22px,2.6vw,38px)}
+#sonder-ui-kit .map-sub{position:absolute;left:4%;top:13%;color:rgba(240,231,205,.62)}
+#sonder-ui-kit .star{position:absolute;z-index:3;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;color:#f4e9c8;background:radial-gradient(circle,#e8b36d 0 3%,rgba(232,179,109,.3) 4% 20%,rgba(232,179,109,.05) 50%,transparent 70%);font-family:Georgia,"Noto Serif SC",serif}
+#sonder-ui-kit .star1{left:13%;top:40%}.star2{left:45%;top:20%}.star3{right:11%;top:49%}
+#sonder-ui-kit .trail{position:absolute;z-index:2;height:2px;background:linear-gradient(90deg,rgba(228,175,97,.2),#e4af61,rgba(228,175,97,.2));transform-origin:left}.trail1{left:25%;top:52%;width:30%;transform:rotate(-22deg)}.trail2{left:57%;top:33%;width:29%;transform:rotate(29deg)}
+#sonder-ui-kit .echo{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:44%;padding:14px 20px;text-align:center;background:rgba(238,229,201,.92);color:#4b524c;border-radius:5px 15px 6px 13px;font-family:Georgia,"Noto Serif SC",serif}
+#sonder-ui-kit .pause-paper{left:50%;top:8%;bottom:8%;width:34%;transform:translateX(-50%);padding:5% 4%}
+#sonder-ui-kit .pause-paper h2,#sonder-ui-kit .settings-paper h2{margin:0 0 9%;font-family:Georgia,"Noto Serif SC",serif;font-weight:400}
+#sonder-ui-kit .pause-list{display:grid;gap:14px;font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(14px,1.6vw,23px)}
+#sonder-ui-kit .pause-list .selected{color:#a76530;border-bottom:2px solid #c78246;width:max-content}
+#sonder-ui-kit .settings-paper{left:8%;right:8%;top:6%;bottom:6%;padding:4% 5%}
+#sonder-ui-kit .tabs{display:flex;gap:28px;border-bottom:1px solid rgba(100,92,70,.25);padding-bottom:11px;color:#77786b}.tabs .active{color:#a76530;border-bottom:2px solid #c78246;padding-bottom:10px}
+#sonder-ui-kit .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:5% 8%;margin-top:4%}.setting label{display:flex;justify-content:space-between;margin-bottom:9px}.slider{height:6px;border-radius:5px;background:#c7c0a9}.slider i{display:block;width:68%;height:100%;border-radius:5px;background:var(--orange)}
+#sonder-ui-kit .filter-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.filter{padding:14px 8px;text-align:center;border:1px solid rgba(100,91,68,.28);border-radius:7px}.filter.active{border-color:var(--orange);color:#a76530;background:rgba(215,139,69,.08)}
+#sonder-ui-kit .save-list{display:grid;gap:10px}.save{padding:12px 14px;border-bottom:1px solid rgba(100,92,70,.22)}.save b{display:block;color:#a76530;font-weight:400}.save small{color:#77786b}
+#sonder-ui-kit .apply{position:absolute;right:5%;bottom:5%;color:#a76530;border-bottom:2px solid #c78246;padding:6px 12px}
+@media(max-width:700px){#sonder-ui-kit .picker{display:none}#sonder-ui-kit .node{width:90px;height:90px;font-size:11px}#sonder-ui-kit .fragment{width:75px;height:75px;font-size:11px}}
+</style>
+<div id="sonder-ui-kit">
+  <div class="picker" aria-label="界面选择">
+    <button type="button" data-screen="main" aria-pressed="true">主菜单</button><button type="button" data-screen="explore" aria-pressed="false">探索</button><button type="button" data-screen="capture" aria-pressed="false">碎片捕捉</button><button type="button" data-screen="arrange" aria-pressed="false">编排</button><button type="button" data-screen="insight" aria-pressed="false">顿悟</button><button type="button" data-screen="map" aria-pressed="false">星图</button><button type="button" data-screen="pause" aria-pressed="false">暂停</button><button type="button" data-screen="settings" aria-pressed="false">设置与存档</button>
+  </div>
+  <div class="game-screen" role="img" aria-label="Sonder 游戏 UI 高保真界面稿">
+    <section class="view active" data-view="main"><div class="world"></div><div class="paper menu-paper"><h1 class="brand">SONDER</h1><div class="tagline">每一个擦肩而过的人，都有一整个世界</div><div class="menu-list"><span class="selected">继续旅程</span><span>新的旅程</span><span>读取记忆</span><span>设置</span><span>离开</span></div><div class="menu-meta">末班车之后 · 23:47</div></div></section>
+    <section class="view" data-view="explore"><div class="world"></div><div class="location">末班车 · 车厢 2</div><div class="aura"></div><div class="interaction"><span class="key">E</span><span class="caption">听一听他的故事</span></div></section>
+    <section class="view" data-view="capture"><div class="world soft"></div><div class="aura"></div><div class="fragment frag1"><span><b>画面</b>孩子伸向<br>橘子的手</span></div><div class="fragment frag2"><span><b>心声</b>“剥橘子是<br>爸爸的事”</span></div><div class="fragment frag3"><span><b>物件</b>一张褪色的<br>儿童画</span></div><div class="capture-info">已听见 · 2 / 5</div></section>
+    <section class="view" data-view="arrange"><div class="world soft"></div><div class="paper board-paper"><div class="board-title">提橘子的老先生</div><div class="board-hint">依照你理解的顺序，连接这些片段</div><i class="edge edge1"></i><i class="edge edge2"></i><div class="node node1">孩子伸向<br>橘子的手<small>画面</small></div><div class="node node2">褪色的<br>橘子树画<small>物件</small></div><div class="node node3">没听完的<br>语音<small>心声</small></div><div class="read-action">读一读这段故事</div></div></section>
+    <section class="view" data-view="insight"><div class="world"></div><div class="insight-shade"></div><div class="insight-copy">橘子，是他与她之间<br>唯一没有断掉的习惯。</div><div class="continue">点击任意处 · 继续</div></section>
+    <section class="view" data-view="map"><div class="star-map"><div class="map-title">城市星图</div><div class="map-sub">那些彼此不知道，却曾短暂相连的人</div><i class="trail trail1"></i><i class="trail trail2"></i><div class="star star1">提橘子的<br>老先生</div><div class="star star2">抱画板的<br>女生</div><div class="star star3">便利店<br>夜班店员</div><div class="echo">同一袋橘子，被购买、被画下，又被另一个陌生人珍藏。</div></div></section>
+    <section class="view" data-view="pause"><div class="world soft"></div><div class="paper pause-paper"><h2>旅程暂停</h2><div class="pause-list"><span class="selected">继续</span><span>城市星图</span><span>保存记忆</span><span>读取记忆</span><span>设置</span><span>返回主菜单</span></div></div></section>
+    <section class="view" data-view="settings"><div class="world soft"></div><div class="paper settings-paper"><h2>设置与记忆</h2><div class="tabs"><span class="active">画面</span><span>声音</span><span>控制</span><span>辅助</span></div><div class="settings-grid"><div><div class="setting"><label><span>画面风格</span><span>暖忆</span></label><div class="filter-options"><div class="filter">雾光</div><div class="filter active">暖忆</div><div class="filter">澄明</div></div></div><div class="setting" style="margin-top:28px"><label><span>亮度</span><span>68%</span></label><div class="slider"><i></i></div></div><div class="setting" style="margin-top:28px"><label><span>文字速度</span><span>舒缓</span></label><div class="slider"><i style="width:56%"></i></div></div></div><div class="save-list"><div class="save"><b>自动记忆</b><small>末班车 · 23:47 · 刚刚</small></div><div class="save"><b>记忆栏位 1</b><small>地铁车厢 · 18 分钟</small></div><div class="save"><b>记忆栏位 2</b><small>尚未留下记忆</small></div></div></div><div class="apply">应用并返回</div></div></section>
+  </div>
+</div>
+<script>
+const sonderRoot=document.getElementById('sonder-ui-kit');
+const sonderButtons=[...sonderRoot.querySelectorAll('[data-screen]')];
+const sonderViews=[...sonderRoot.querySelectorAll('[data-view]')];
+function showSonderScreen(name){sonderViews.forEach(v=>v.classList.toggle('active',v.dataset.view===name));sonderButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.screen===name)));}
+sonderButtons.forEach(b=>b.addEventListener('click',()=>showSonderScreen(b.dataset.screen)));
+const requestedScreen=new URLSearchParams(location.search).get('screen');if(requestedScreen)showSonderScreen(requestedScreen);
+</script>
