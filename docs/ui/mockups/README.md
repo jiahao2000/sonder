@@ -15,6 +15,8 @@
 | `png/07-pause-menu.png` | 暂停菜单 | 居中窄纸页、标准纵向菜单、背景轻度失焦 |
 | `png/08-settings-and-saves.png` | 设置与存档 | 分页纸页、三套滤镜、滑杆与记忆栏位 |
 
+指针与情境准星的透明 SVG 资产位于 `assets/ui/pointer-crosshair/`，状态与动画规则见 `docs/superpowers/specs/2026-07-12-pointer-crosshair-design.md`。
+
 ## 执行约束
 
 - PNG 的画布比例固定为 16:9，基准尺寸 1280×720。
