@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Sonder"
-run/main_scene="res://scenes3d/main_3d.tscn"
+run/main_scene="res://scenes3d/main_menu.tscn"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 
 [autoload]

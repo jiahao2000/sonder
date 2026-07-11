@@ -6,7 +6,7 @@ namespace Sonder.Core;
 public partial class GameState3D : Node
 {
     private const string SavePath = "user://sonder_save_3d.json";
-    public GameProgress Progress { get; private set; } = new();
+    public GameProgress Progress { get; set; } = new();
 
     public override void _Ready()
     {
@@ -47,5 +47,19 @@ public partial class GameState3D : Node
             Progress = GameProgress.FromSaveData(saveData);
             GD.Print($"Game loaded from {SavePath}");
         }
+    }
+
+    public void Reset()
+    {
+        Progress = new GameProgress();
+
+        // 删除存档文件
+        if (Godot.FileAccess.FileExists(SavePath))
+        {
+            DirAccess.RemoveAbsolute(SavePath);
+            GD.Print($"Save file deleted: {SavePath}");
+        }
+
+        GD.Print("Game progress reset");
     }
 }
