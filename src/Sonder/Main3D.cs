@@ -1,7 +1,9 @@
 using Godot;
 using Sonder.Content;
+using Sonder.Core;
 using Sonder.Interaction;
 using Sonder.ThirdPerson;
+using Sonder.UI;
 using Sonder.World;
 
 namespace Sonder;
@@ -9,9 +11,14 @@ namespace Sonder;
 public partial class Main3D : Node3D
 {
     private ContentLibrary _content = null!;
+    private GameProgress _progress = null!;
     private GreyboxWorldBuilder _worldBuilder = null!;
     private StrangerSpawner3D _strangerSpawner = null!;
     private InteractionPrompt _interactionPrompt = null!;
+    private FragmentCaptureOverlay _fragmentCapture = null!;
+    private ArrangementBoardOverlay _arrangementBoard = null!;
+    private NarratorOverlay _narrator = null!;
+    private StarMapOverlay _starMap = null!;
 
     public override void _Ready()
     {
@@ -20,6 +27,8 @@ public partial class Main3D : Node3D
         _content = ContentLibrary.LoadFromFiles(
             ProjectSettings.GlobalizePath("res://data/content/strangers.json"),
             ProjectSettings.GlobalizePath("res://data/content/connections.json"));
+
+        _progress = new GameProgress();
 
         _worldBuilder = new GreyboxWorldBuilder();
         AddChild(_worldBuilder);
@@ -43,6 +52,21 @@ public partial class Main3D : Node3D
         _interactionPrompt = new InteractionPrompt { Name = "InteractionPrompt" };
         canvasLayer.AddChild(_interactionPrompt);
 
+        _fragmentCapture = new FragmentCaptureOverlay { Name = "FragmentCapture" };
+        _fragmentCapture.CaptureComplete += OnCaptureComplete;
+        canvasLayer.AddChild(_fragmentCapture);
+
+        _arrangementBoard = new ArrangementBoardOverlay { Name = "ArrangementBoard" };
+        _arrangementBoard.Solved += OnArrangementSolved;
+        canvasLayer.AddChild(_arrangementBoard);
+
+        _narrator = new NarratorOverlay { Name = "Narrator" };
+        canvasLayer.AddChild(_narrator);
+
+        _starMap = new StarMapOverlay { Name = "StarMap" };
+        _starMap.ConnectionUnlocked += OnConnectionUnlocked;
+        canvasLayer.AddChild(_starMap);
+
         // Connect interaction events
         foreach (var child in _strangerSpawner.GetChildren())
         {
@@ -58,8 +82,49 @@ public partial class Main3D : Node3D
 
     private void OnStrangerInteracted(string strangerId)
     {
-        GD.Print($"Interacted with stranger: {strangerId}");
-        // TODO: Open fragment capture UI (Task 8)
+        if (_content.Strangers.TryGetValue(strangerId, out var stranger))
+        {
+            _fragmentCapture.Open(stranger);
+        }
+    }
+
+    private void OnCaptureComplete(string strangerId)
+    {
+        if (_content.Strangers.TryGetValue(strangerId, out var stranger))
+        {
+            _arrangementBoard.Open(stranger);
+        }
+    }
+
+    private void OnArrangementSolved(string strangerId)
+    {
+        _progress.MarkRead(strangerId);
+
+        if (_content.Strangers.TryGetValue(strangerId, out var stranger))
+        {
+            _narrator.Reveal(stranger.InsightText);
+        }
+    }
+
+    private void OnConnectionUnlocked(string connectionId)
+    {
+        if (_content.Connections.TryGetValue(connectionId, out var connection))
+        {
+            _narrator.Reveal(connection.IntersectionText);
+        }
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        // Open star map with Enter when at least one stranger is read
+        if (@event.IsActionPressed("interact") && _progress.ReadStrangerIds.Count > 0)
+        {
+            if (!_fragmentCapture.Visible && !_arrangementBoard.Visible && !_narrator.Visible)
+            {
+                _starMap.Open(_content, _progress);
+                GetViewport().SetInputAsHandled();
+            }
+        }
     }
 
     private static void EnsureInputMap()
