@@ -27,4 +27,33 @@ public sealed class GameProgress
     {
         return _connections.Contains(connectionId);
     }
+
+    public sealed class SaveData
+    {
+        public string[] ReadStrangers { get; set; } = Array.Empty<string>();
+        public string[] UnlockedConnections { get; set; } = Array.Empty<string>();
+    }
+
+    public SaveData ToSaveData()
+    {
+        return new SaveData
+        {
+            ReadStrangers = _read.ToArray(),
+            UnlockedConnections = _connections.ToArray()
+        };
+    }
+
+    public static GameProgress FromSaveData(SaveData data)
+    {
+        var progress = new GameProgress();
+        foreach (var id in data.ReadStrangers)
+        {
+            progress.MarkRead(id);
+        }
+        foreach (var id in data.UnlockedConnections)
+        {
+            progress.UnlockConnection(id);
+        }
+        return progress;
+    }
 }

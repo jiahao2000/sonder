@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 [autoload]
 
 GameState="*res://core/game_state.gd"
+GameState3D="*res://src/Sonder/Core/GameState3D.cs"
 
 [dotnet]
 

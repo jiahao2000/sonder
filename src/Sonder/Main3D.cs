@@ -11,7 +11,7 @@ namespace Sonder;
 public partial class Main3D : Node3D
 {
     private ContentLibrary _content = null!;
-    private GameProgress _progress = null!;
+    private GameState3D _gameState = null!;
     private GreyboxWorldBuilder _worldBuilder = null!;
     private StrangerSpawner3D _strangerSpawner = null!;
     private InteractionPrompt _interactionPrompt = null!;
@@ -19,31 +19,33 @@ public partial class Main3D : Node3D
     private ArrangementBoardOverlay _arrangementBoard = null!;
     private NarratorOverlay _narrator = null!;
     private StarMapOverlay _starMap = null!;
+    private ThirdPersonPlayer _player = null!;
+    private string _currentSceneId = "subway_car";
 
     public override void _Ready()
     {
         EnsureInputMap();
 
+        _gameState = GetNode<GameState3D>("/root/GameState3D");
+
         _content = ContentLibrary.LoadFromFiles(
             ProjectSettings.GlobalizePath("res://data/content/strangers.json"),
             ProjectSettings.GlobalizePath("res://data/content/connections.json"));
 
-        _progress = new GameProgress();
-
         _worldBuilder = new GreyboxWorldBuilder();
         AddChild(_worldBuilder);
-        _worldBuilder.BuildSubwayCar();
 
         _strangerSpawner = new StrangerSpawner3D { Name = "StrangerSpawner" };
         AddChild(_strangerSpawner);
-        _strangerSpawner.SpawnForScene("subway_car", _content);
 
-        var player = new ThirdPersonPlayer { Name = "Player", Position = new Vector3(-7, 0, 0) };
+        LoadScene(_currentSceneId);
+
+        _player = new ThirdPersonPlayer { Name = "Player", Position = new Vector3(-7, 0, 0) };
         var sensor = new InteractionSensor { Name = "InteractionSensor" };
-        player.AddChild(sensor);
-        AddChild(player);
+        _player.AddChild(sensor);
+        AddChild(_player);
 
-        var camera = new ThirdPersonCameraRig { Name = "CameraRig", TargetPath = player.GetPath() };
+        var camera = new ThirdPersonCameraRig { Name = "CameraRig", TargetPath = _player.GetPath() };
         AddChild(camera);
 
         var canvasLayer = new CanvasLayer { Name = "UI" };
@@ -67,7 +69,41 @@ public partial class Main3D : Node3D
         _starMap.ConnectionUnlocked += OnConnectionUnlocked;
         canvasLayer.AddChild(_starMap);
 
-        // Connect interaction events
+        // Update prompt based on current interactable
+        sensor.ProcessMode = ProcessModeEnum.Always;
+    }
+
+    private void LoadScene(string sceneId)
+    {
+        _currentSceneId = sceneId;
+
+        // Build world
+        if (sceneId == "subway_car")
+        {
+            _worldBuilder.BuildSubwayCar();
+        }
+        else if (sceneId == "convenience_store")
+        {
+            _worldBuilder.BuildConvenienceStore();
+        }
+
+        // Clear and respawn strangers
+        foreach (var child in _strangerSpawner.GetChildren())
+        {
+            child.QueueFree();
+        }
+
+        _strangerSpawner.SpawnForScene(sceneId, _content);
+
+        // Reconnect interaction events
+        CallDeferred(MethodName.ReconnectInteractables);
+
+        // Add scene portals
+        CallDeferred(MethodName.AddScenePortals);
+    }
+
+    private void ReconnectInteractables()
+    {
         foreach (var child in _strangerSpawner.GetChildren())
         {
             if (child is Interactable3D interactable)
@@ -75,9 +111,49 @@ public partial class Main3D : Node3D
                 interactable.Interacted += OnStrangerInteracted;
             }
         }
+    }
 
-        // Update prompt based on current interactable
-        sensor.ProcessMode = ProcessModeEnum.Always;
+    private void AddScenePortals()
+    {
+        // Add portal based on current scene
+        if (_currentSceneId == "subway_car")
+        {
+            var portal = new ScenePortal3D
+            {
+                Name = "PortalToStore",
+                TargetSceneId = "convenience_store",
+                Position = new Vector3(8, 0, 0)
+            };
+            portal.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(2, 3, 3) } });
+            portal.PortalEntered += OnPortalEntered;
+            AddChild(portal);
+        }
+        else if (_currentSceneId == "convenience_store")
+        {
+            var portal = new ScenePortal3D
+            {
+                Name = "PortalToSubway",
+                TargetSceneId = "subway_car",
+                Position = new Vector3(0, 0, 6)
+            };
+            portal.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(4, 3, 2) } });
+            portal.PortalEntered += OnPortalEntered;
+            AddChild(portal);
+        }
+    }
+
+    private void OnPortalEntered(string targetSceneId)
+    {
+        _gameState.Save();
+        LoadScene(targetSceneId);
+
+        // Reposition player at entry point
+        if (_player != null)
+        {
+            _player.Position = targetSceneId == "subway_car"
+                ? new Vector3(-7, 0, 0)
+                : new Vector3(0, 0, 4);
+        }
     }
 
     private void OnStrangerInteracted(string strangerId)
@@ -98,7 +174,8 @@ public partial class Main3D : Node3D
 
     private void OnArrangementSolved(string strangerId)
     {
-        _progress.MarkRead(strangerId);
+        _gameState.Progress.MarkRead(strangerId);
+        _gameState.Save();
 
         if (_content.Strangers.TryGetValue(strangerId, out var stranger))
         {
@@ -108,6 +185,8 @@ public partial class Main3D : Node3D
 
     private void OnConnectionUnlocked(string connectionId)
     {
+        _gameState.Save();
+
         if (_content.Connections.TryGetValue(connectionId, out var connection))
         {
             _narrator.Reveal(connection.IntersectionText);
@@ -117,11 +196,11 @@ public partial class Main3D : Node3D
     public override void _UnhandledInput(InputEvent @event)
     {
         // Open star map with Enter when at least one stranger is read
-        if (@event.IsActionPressed("interact") && _progress.ReadStrangerIds.Count > 0)
+        if (@event.IsActionPressed("interact") && _gameState.Progress.ReadStrangerIds.Count > 0)
         {
             if (!_fragmentCapture.Visible && !_arrangementBoard.Visible && !_narrator.Visible)
             {
-                _starMap.Open(_content, _progress);
+                _starMap.Open(_content, _gameState.Progress);
                 GetViewport().SetInputAsHandled();
             }
         }
