@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdpdwr5so4h1h"
-path="res://.godot/imported/subway-style-reference.png-1df80763eb583e1456d6dd36db26ed30.ctex"
+uid="uid://mro1pw8u8vdo"
+path="res://.godot/imported/crosshair-confirmed.svg-f35658d6c627bc1a19cabac26687c543.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/ui/mockups/assets/subway-style-reference.png"
-dest_files=["res://.godot/imported/subway-style-reference.png-1df80763eb583e1456d6dd36db26ed30.ctex"]
+source_file="res://assets/ui/pointer-crosshair/crosshair-confirmed.svg"
+dest_files=["res://.godot/imported/crosshair-confirmed.svg-f35658d6c627bc1a19cabac26687c543.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

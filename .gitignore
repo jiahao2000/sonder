@@ -7,6 +7,9 @@
 # Godot import cache / editor state
 .godot/
 
+# macOS
+.DS_Store
+
 # .NET build output
 bin/
 obj/

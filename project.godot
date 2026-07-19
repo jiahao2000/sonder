@@ -11,12 +11,23 @@ config_version=5
 [application]
 
 config/name="Sonder"
-run/main_scene="res://scenes3d/main_menu.tscn"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 
 [autoload]
 
+DisplayManager="*res://src/Sonder/Core/DisplayManager.cs"
+PointerManager="*res://src/Sonder/UI/PointerManager.cs"
+SaveManager="*res://src/Sonder/Core/SaveManager.cs"
 GameState3D="*res://src/Sonder/Core/GameState3D.cs"
+MusicManager="*res://src/Sonder/Audio/MusicManager.cs"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [dotnet]
 
